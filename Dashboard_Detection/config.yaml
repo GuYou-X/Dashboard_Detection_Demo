@@ -1,0 +1,75 @@
+# ===== 图像处理参数 =====
+process:
+  width: 640
+  height: 480
+
+# ===== 基准帧扫描参数 =====
+reference_scan:
+  max_scan_frames: 50          # 最多向前扫描多少帧
+  stable_check_frames: 10      # 连续稳定帧数要求
+  stability_diff_threshold: 5.0 # 相邻帧灰度均值差小于该值视为稳定
+
+# ===== 健康帧判定参数 =====
+healthy_frame:
+  min_mean: 10                 # 灰度均值下限
+  max_mean: 220                # 灰度均值上限
+  min_lap_var: 150             # 拉普拉斯方差下限
+  max_color_dev: 100           # BGR三通道均值最大差值上限
+
+# ===== 黑屏检测（绝对黑屏） =====
+blackout_abs:
+  mean_thresh: 10              # 灰度均值阈值
+  max_val_thresh: 50           # 最大灰度值阈值
+  std_thresh: 10               # 标准差阈值
+  bright_ratio_thresh: 0.05    # 亮点像素占比阈值（灰度>30）
+  bright_pixel_thresh: 30      # 亮点判定的灰度阈值
+
+# ===== 黑屏检测（相对基准的半黑屏） =====
+blackout_semi:
+  ref_bright_ratio: 0.3        # 当前亮度低于基准此比例时视为亮度骤降
+  ref_lap_ratio: 0.1           # 当前纹理低于基准此比例时视为无内容
+  area_thresh: 0.9             # 开运算后黑色面积占比阈值
+  thresh_val: 30               # 二值化阈值
+  morph_kernel_size: 7         # 形态学核尺寸
+
+# ===== 噪声检测 =====
+noise:
+  lap_var_ratio: 2.5           # 当前拉普拉斯方差与基准方差的比值
+  lap_var_abs_thresh: 3000     # 拉普拉斯方差绝对阈值
+
+# ===== 撕裂检测 =====
+tear:
+  sobel_y_ratio: 3.0           # 当前Sobel Y方向均值与基准的比值
+  sobel_y_abs_thresh: 50       # Sobel Y方向均值绝对阈值
+
+# ===== 偏色检测 =====
+color_shift:
+  hist_corr_thresh: 0.75        # 三通道直方图相关性最小值
+  mean_dev_thresh: 40          # 三通道均值偏差阈值
+
+# ===== 光流卡顿检测 =====
+optical_flow:
+  feature_count: 100           # 特征点数量
+  quality_level: 0.01          # goodFeaturesToTrack质量等级
+  min_distance: 10.0           # 特征点最小间距
+  win_size: [15, 15]           # LK光流窗口大小
+  max_level: 2                 # 金字塔层数
+  criteria: [10, 0.03]         # 迭代终止条件 (count, epsilon)
+  motion_thresh: 0.05          # 位移量阈值（像素）
+  static_ratio: 0.95           # 静止点占比阈值
+  freeze_time_threshold: 1     # 卡顿判定时间（秒）
+  max_diff_check: 15           # 最终确认卡顿的帧差最大值
+
+# ===== 视频切片参数 =====
+clip:
+  before: 30                   # 异常前帧数
+  after: 30                    # 异常后帧数
+  fourcc: 'XVID'               # 编码格式
+  video_ext: '.avi'            # 文件扩展名
+
+# ===== 输出目录 =====
+output:
+  base_dir: '..'               # 输出根目录
+  sub_dir: 'Output'            # 子目录名
+  anomaly_dir: 'Anomaly'       # 异常帧存放目录
+  clip_dir: 'Anomaly_Clips'    # 异常切片存放目录
